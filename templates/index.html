@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Uber Customer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🚖 Uber Customer Management</h1>
+
+    <!-- 🔄 ADD / EDIT FORM -->
+    {% if customer %}
+        <h2>Edit Customer</h2>
+        <form action="/update/{{ customer[0] }}" method="POST" class="form">
+            <input type="text" name="name" value="{{ customer[1] }}" required>
+            <input type="text" name="mobile" value="{{ customer[2] }}" required>
+            <input type="number" name="amount" value="{{ customer[3] }}" required>
+            <input type="text" name="location" value="{{ customer[4] }}" required>
+            <button type="submit">Update</button>
+            <a href="/" class="cancel">Cancel</a>
+        </form>
+    {% else %}
+        <h2>Add Customer</h2>
+        <form action="/add" method="POST" class="form">
+            <input type="text" name="name" placeholder="Name" required>
+            <input type="text" name="mobile" placeholder="Mobile" required>
+            <input type="number" name="amount" placeholder="Amount" required>
+            <input type="text" name="location" placeholder="Location" required>
+            <button type="submit">Add</button>
+        </form>
+    {% endif %}
+
+    <!-- 📋 TABLE -->
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Mobile</th>
+            <th>Amount</th>
+            <th>Location</th>
+            <th>Action</th>
+        </tr>
+
+        {% for row in customers %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>
+                <a href="/?edit_id={{ row[0] }}" class="edit">Edit</a>
+                <a href="/delete/{{ row[0] }}" class="delete">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</div>
+
+</body>
+</html>
